@@ -13,11 +13,10 @@ import { cn } from '@/lib/utils'
 
 import { PROFILE } from '@/consts'
 
-// Angka diambil dari PDF portofolio
 const STATS = [
-  { label: { id: 'Omzet rata-rata per bulan', en: 'Average monthly revenue' }, value: { id: '80 jt', en: 'IDR 80M' } },
-  { label: { id: 'Produk terjual per bulan', en: 'Products sold per month' }, value: '1000+' },
-  { label: { id: 'Produk terdaftar BPOM', en: 'BPOM-registered products' }, value: '7' }
+  { label: { id: 'Tahun di pemasaran digital', en: 'Years in digital marketing' }, value: '5+' },
+  { label: { id: 'Marketplace yang dikelola', en: 'Marketplaces managed' }, value: '4' },
+  { label: { id: 'Produk terjual dalam sebulan', en: 'Products sold in a month' }, value: '1000+' }
 ]
 
 const ProfileCard = ({ className }: { className?: string }) => {
@@ -139,8 +138,8 @@ const ProfileCard = ({ className }: { className?: string }) => {
 
         <p className='text-muted-foreground text-base'>
           <T
-            id='Menerima pembuatan landing page dan aplikasi web, desain kemasan serta materi promosi, hingga pengelolaan toko online. Silakan hubungi melalui WhatsApp atau email untuk membicarakan kebutuhan Anda.'
-            en='Available for landing pages and web apps, packaging and promotional design, through to online store management. Reach out via WhatsApp or email to discuss what you need.'
+            id='Menerima pengelolaan dan optimasi toko marketplace, pembuatan landing page dan kanal penjualan sendiri, hingga desain kemasan dan materi promosi. Silakan hubungi melalui WhatsApp atau email untuk membicarakan kebutuhan Anda.'
+            en='Available for marketplace store management and optimisation, landing pages and own sales channels, through to packaging and promotional design. Reach out via WhatsApp or email to discuss what you need.'
           />
         </p>
       </div>

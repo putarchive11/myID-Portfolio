@@ -16,8 +16,8 @@ import MailIcon from '@/assets/svg/mail'
 
 const NAV_ITEMS = [
   { href: '/#about', id: 'about', label: { id: 'Tentang', en: 'About' }, icon: UserIcon },
-  { href: '/#featured-works', id: 'featured-works', label: { id: 'Karya', en: 'Work' }, icon: RulerPenIcon },
   { href: '/#experience', id: 'experience', label: { id: 'Pengalaman', en: 'Experience' }, icon: ProgrammingIcon },
+  { href: '/#featured-works', id: 'featured-works', label: { id: 'Karya', en: 'Work' }, icon: RulerPenIcon },
   { href: '/#hire-me', id: 'hire-me', label: { id: 'Kolaborasi', en: 'Collaborate' }, icon: TagPriceIcon },
   { href: '/contact', id: 'contact', label: { id: 'Kontak', en: 'Contact' }, icon: MailIcon }
 ]

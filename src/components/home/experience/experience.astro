@@ -1,6 +1,7 @@
 ---
 import Eyebrow from '@/components/shared/eyebrow/eyebrow.astro'
 import ExperienceTimeline from '@/components/home/experience/experience.tsx'
+import CommunityHighlights from '@/components/home/experience/community-highlights'
 import T from '@/components/i18n/T.astro'
 ---
 
@@ -9,10 +10,15 @@ import T from '@/components/i18n/T.astro'
     <div class='space-y-2'>
       <Eyebrow text='Pengalaman' en='Experience' />
       <h2 class='text-2xl font-semibold md:text-3xl lg:text-4xl'>
-        <T id='Tempat saya bekerja dan apa yang saya kerjakan' en='Where I have worked and what I did there' />
+        <T
+          id='Lima tahun di satu perusahaan, tiga peran yang tumbuh berurutan'
+          en='Five years at one company, three roles that grew one after another'
+        />
       </h2>
     </div>
 
     <ExperienceTimeline client:visible />
+
+    <CommunityHighlights client:visible />
   </div>
 </section>

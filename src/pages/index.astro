@@ -13,7 +13,8 @@ import { PROFILE, SITE_DESCRIPTION, SITE_TITLE } from '@/consts'
 
 const caseStudies = await getCaseStudies()
 
-const pageKeywords = 'Putra Rayhan Assidiqi, web builder, designer, landing page, packaging design, event posters'
+const pageKeywords =
+  'Putra Rayhan Assidiqi, digital marketing, e-commerce, marketplace, Shopee, Tokopedia, web builder, landing page'
 
 const schema = {
   '@context': 'https://schema.org',
@@ -36,22 +37,35 @@ const schema = {
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION} keywords={pageKeywords} schema={schema}>
   <Hero />
   <About />
+  <Experience />
   <WorkShowcase
     caseStudies={caseStudies.filter(item => item.kategori === 'web')}
-    eyebrow={{ id: 'Karya web', en: 'Web work' }}
-    title={{ id: 'Website dan aplikasi yang saya bangun', en: 'Websites and apps I have built' }}
+    eyebrow={{ id: 'Studi kasus', en: 'Case studies' }}
+    title={{
+      id: 'Kanal penjualan yang saya bangun sendiri, dari ide sampai order masuk',
+      en: 'Sales channels I built myself, from idea to incoming orders'
+    }}
   />
   <WorkFolders
     client:visible
-    caseStudies={caseStudies.filter(item => item.kategori !== 'web')}
-    id='karya-desain'
-    eyebrow={{ id: 'Eksekusi Proyek', en: 'Project Execution' }}
+    caseStudies={caseStudies.filter(item => item.kategori === 'produk')}
+    id='produk'
+    eyebrow={{ id: 'Produk yang saya luncurkan', en: 'Products I have launched' }}
     title={{
-      id: 'Menghidupkan Ide: Dari Produk Fisik Hingga Gelaran Acara',
-      en: 'Bringing Ideas to Life: From Physical Products to Live Events'
+      id: 'Dari riset, desain, sampai dijual: produk digital dan cetak milik sendiri',
+      en: 'From research and design to sale: my own digital and printed products'
     }}
   />
-  <Experience />
+  <WorkFolders
+    client:visible
+    caseStudies={caseStudies.filter(item => item.kategori === 'desain')}
+    id='karya-desain'
+    eyebrow={{ id: 'Desain & acara', en: 'Design & events' }}
+    title={{
+      id: 'Materi promosi dan gelaran acara yang saya kerjakan',
+      en: 'Promotional materials and events I have worked on'
+    }}
+  />
   <Services client:visible />
   <HireMe />
 </Layout>

@@ -1,82 +1,108 @@
 import Timeline from '@/components/ui/timeline'
 import ExperienceTimelineItem from '@/components/home/experience/experience-timeline-item'
 
+// Pengalaman kerja utama: lima tahun di Al-Hijaz Herbal, dibaca sebagai tiga lapis peran
+// yang tumbuh berurutan — marketing & marketplace, materi promosi, lalu kanal penjualan sendiri.
 const EXPERIENCES = [
   {
     index: '01',
-    initials: 'EC',
-    company: { id: 'E-commerce & Toko Online', en: 'E-commerce & Online Stores' },
-    role: 'E-commerce Leader',
-    status: { text: 'Digital Marketing', tone: 'accent' as const },
+    initials: 'AH',
+    company: { id: 'Al-Hijaz Herbal · Herbal & Buku Islami', en: 'Al-Hijaz Herbal · Herbal & Islamic Books' },
+    role: { id: 'Digital Marketing & E-commerce Lead', en: 'Digital Marketing & E-commerce Lead' },
+    period: { id: '2021 - sekarang', en: '2021 - present' },
+    status: { text: { id: '5 tahun', en: '5 years' }, tone: 'accent' as const },
     stack: [
-      'Marketplace',
-      'Digital marketing',
-      { id: 'Relasi seller', en: 'Seller relations' },
+      'Shopee',
+      'Tokopedia',
+      'Lazada',
+      'TikTok Shop',
+      { id: 'Koordinasi tim', en: 'Team coordination' },
       { id: 'Layanan purnajual', en: 'After-sales service' }
     ],
     achievement: {
-      id: 'Rata-rata penjualan 80 juta per bulan dan lebih dari 1.000 produk terjual dalam sebulan',
-      en: 'Average sales of IDR 80 million per month and more than 1,000 products sold in a month'
+      id: 'Memimpin rekan-rekan admin marketplace; lebih dari 1.000 produk terjual dalam sebulan',
+      en: 'Led the marketplace admin team; more than 1,000 products sold in a single month'
     },
     description: {
-      id: 'Memimpin penjualan online sebagai e-commerce leader. Membangun dan menjaga hubungan baik dengan seller serta memberi layanan purnajual agar pelanggan kembali berbelanja.',
-      en: 'Led online sales as e-commerce leader. Built and maintained good relationships with sellers and provided after-sales service so customers kept coming back.'
+      id: 'Mengelola toko-toko resmi Al-Hijaz di empat marketplace bersama tim: listing dan copywriting produk, harga dan promo, iklan, chat pelanggan sampai purnajual, serta relasi dengan seller dan mitra. Hasil penjualan harian saya rekap dan catat ke sistem akuntansi Accurate.',
+      en: 'Ran Al-Hijaz’s official stores on four marketplaces with a team: product listings and copywriting, pricing and promotions, ads, customer chat through after-sales, and relationships with sellers and partners. Daily sales were reconciled and recorded in the Accurate accounting system.'
     }
   },
   {
     index: '02',
     initials: 'AH',
-    company: 'Al-Hijaz Herbal · Islamic Book Fair 2023',
-    role: { id: 'Panitia Kantor', en: 'Company Event Committee' },
-    period: { id: '20 - 24 September 2023', en: '20 - 24 September 2023' },
+    company: { id: 'Al-Hijaz Herbal · Tim Marketing', en: 'Al-Hijaz Herbal · Marketing Team' },
+    role: { id: 'Desainer Materi Promosi', en: 'Promotional Materials Designer' },
+    period: { id: '2021 - sekarang', en: '2021 - present' },
     stack: [
-      { id: 'Poster acara', en: 'Event posters' },
-      { id: 'Kampanye pemasaran', en: 'Marketing campaign' },
-      'Booth A-11',
-      'Istora Senayan'
+      { id: 'Kemasan & label', en: 'Packaging & labels' },
+      { id: 'Poster & banner', en: 'Posters & banners' },
+      { id: 'Foto produk', en: 'Product photos' },
+      { id: 'Booth pameran', en: 'Exhibition booths' }
     ],
     achievement: {
-      id: 'Membuat kampanye pemasaran poster acara dan memimpin rapat mingguan',
-      en: 'Created the event poster marketing campaign and led weekly meetings'
+      id: 'Materi promosi toko dibuat sendiri: dari kemasan produk sampai banner booth pameran',
+      en: 'Produced the store’s promotional materials in-house: from product packaging to exhibition booth banners'
     },
     description: {
-      id: 'Bagian dari panitia kantor untuk booth Al-Hijaz Herbal di Islamic Book Fair 2023. Mendesain banner booth, flyer produk, dan poster promosi, serta mengoordinasikan tim lewat rapat mingguan.',
-      en: 'Part of the company committee for the Al-Hijaz Herbal booth at Islamic Book Fair 2023. Designed the booth banner, product flyers, and promotional posters, and coordinated the team through weekly meetings.'
+      id: 'Supaya toko tidak menunggu desainer luar, saya mengerjakan sendiri kemasan produk baru, poster promo, banner booth, dan materi acara. Desain yang sama lalu dipakai sebagai foto utama dan konten promosi di marketplace.',
+      en: 'So the store never had to wait on an outside designer, I handled new product packaging, promo posters, booth banners, and event materials myself. The same designs then became the main photos and promotional content on the marketplaces.'
     }
   },
   {
     index: '03',
-    initials: 'TT',
-    company: 'Tifa Tour · Umrah & Hajj',
-    role: { id: 'Panitia Seminar & Desainer Poster', en: 'Seminar Committee & Poster Designer' },
-    period: { id: '7 Agustus 2022', en: '7 August 2022' },
+    initials: 'WB',
+    company: { id: 'Al-Hijaz Herbal & proyek sendiri', en: 'Al-Hijaz Herbal & own projects' },
+    role: { id: 'Web Builder · Kanal Penjualan Sendiri', en: 'Web Builder · Own Sales Channels' },
+    period: { id: '2026 - sekarang', en: '2026 - present' },
+    status: { text: { id: 'Terbaru', en: 'Latest' }, tone: 'positive' as const },
     stack: [
-      { id: 'Poster acara', en: 'Event posters' },
-      { id: 'Koordinasi peserta', en: 'Participant coordination' },
-      { id: 'Panitia seminar', en: 'Seminar committee' }
+      { id: 'Landing page COD', en: 'COD landing pages' },
+      { id: 'Program edukasi', en: 'Education programmes' },
+      { id: 'Produk digital', en: 'Digital products' },
+      'Domain & hosting'
     ],
     achievement: {
-      id: 'Mengoordinasikan peserta seminar "Membentuk Karakter Pengusaha Umrah"',
-      en: 'Coordinated participants of the seminar "Building the Character of an Umrah Entrepreneur"'
+      id: 'Nafis Online, Hanifah Edu, dan Kunci Umroh Mandiri: dari ide sampai online di domain sendiri',
+      en: 'Nafis Online, Hanifah Edu, and Kunci Umroh Mandiri: from idea to live on their own domains'
     },
     description: {
-      id: 'Panitia pelatihan Tifa Tour "Membentuk Karakter Pengusaha Umrah". Mendesain poster paket umrah dan poster acara, serta mengoordinasikan peserta seminar.',
-      en: 'Committee member for the Tifa Tour training "Building the Character of an Umrah Entrepreneur". Designed umrah package and event posters, and coordinated seminar participants.'
+      id: 'Lima tahun bergantung pada marketplace mengajarkan satu hal: toko butuh kanal yang dimiliki sendiri. Maka saya belajar membangun landing page dan aplikasi web, lalu mempraktikkannya untuk toko kantor dan produk digital saya sendiri.',
+      en: 'Five years of depending on marketplaces taught one lesson: a store needs channels it owns. So I learned to build landing pages and web apps, then put it to work for the company’s store and my own digital products.'
+    }
+  }
+]
+
+// Kepanitiaan dan kegiatan komunitas: pendukung, bukan pengalaman kerja utama.
+const COMMUNITY = [
+  {
+    initials: 'IBF',
+    year: '2023',
+    title: { id: 'Islamic Book Fair 2023 · Istora Senayan', en: 'Islamic Book Fair 2023 · Istora Senayan' },
+    role: { id: 'Panitia kantor & desainer booth Al-Hijaz', en: 'Company committee & Al-Hijaz booth designer' },
+    detail: {
+      id: 'Kampanye poster acara, banner booth A-11, flyer produk, dan memimpin rapat mingguan panitia.',
+      en: 'Event poster campaign, booth A-11 banner, product flyers, and led the committee’s weekly meetings.'
     }
   },
   {
-    index: '04',
+    initials: 'TT',
+    year: '2022',
+    title: { id: 'Seminar Tifa Tour · Umrah & Haji', en: 'Tifa Tour Seminar · Umrah & Hajj' },
+    role: { id: 'Panitia seminar & desainer poster', en: 'Seminar committee & poster designer' },
+    detail: {
+      id: 'Poster acara dan paket umrah, sertifikat, serta koordinasi peserta "Membentuk Karakter Pengusaha Umrah".',
+      en: 'Event and umrah package posters, certificates, and participant coordination for "Building the Character of an Umrah Entrepreneur".'
+    }
+  },
+  {
     initials: 'KKN',
-    company: { id: 'Posko KKN Citeureup, Bogor', en: 'Community Service (KKN) Post, Citeureup, Bogor' },
-    role: { id: 'Pemateri Seminar', en: 'Seminar Speaker' },
-    stack: ['Public speaking', 'Digital marketing', { id: 'Karang taruna', en: 'Youth organization' }],
-    achievement: {
-      id: 'Membawakan materi digital marketing untuk karang taruna',
-      en: 'Delivered a digital marketing talk for the local youth organization'
-    },
-    description: {
-      id: 'Saat KKN di Citeureup, Bogor, menyampaikan seminar tentang cara karang taruna memanfaatkan digital marketing.',
-      en: 'During university community service (KKN) in Citeureup, Bogor, gave a seminar on how the local youth organization can use digital marketing.'
+    year: { id: 'Masa kuliah', en: 'University' },
+    title: { id: 'Posko KKN Citeureup, Bogor', en: 'Community Service (KKN), Citeureup, Bogor' },
+    role: { id: 'Pemateri seminar digital marketing', en: 'Digital marketing seminar speaker' },
+    detail: {
+      id: 'Membawakan materi cara karang taruna memanfaatkan digital marketing untuk usaha warga.',
+      en: 'Spoke on how the local youth organisation can use digital marketing for residents’ businesses.'
     }
   }
 ]
@@ -92,4 +118,5 @@ const ExperienceTimeline = () => {
   )
 }
 
+export { COMMUNITY }
 export default ExperienceTimeline

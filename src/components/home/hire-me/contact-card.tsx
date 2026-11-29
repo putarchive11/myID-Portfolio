@@ -9,12 +9,12 @@ import { cn } from '@/lib/utils'
 import { CONTACT, PROFILE } from '@/consts'
 
 const HELP_WITH = [
-  { id: 'Website & profil pribadi', en: 'Personal websites & profiles' },
-  { id: 'Landing page toko online', en: 'Online store landing pages' },
-  { id: 'Board book kenangan anak', en: 'Children’s keepsake board books' },
+  { id: 'Pengelolaan & optimasi toko marketplace', en: 'Marketplace store management & optimisation' },
+  { id: 'Landing page toko online & kanal COD', en: 'Online store landing pages & COD channels' },
+  { id: 'Konten & materi promosi', en: 'Promotional content & materials' },
   { id: 'Desain kemasan & label produk', en: 'Packaging & product label design' },
-  { id: 'Poster acara & materi promosi', en: 'Event posters & promotional materials' },
-  { id: 'Pengelolaan toko marketplace', en: 'Marketplace store management' }
+  { id: 'Website & profil pribadi', en: 'Personal websites & profiles' },
+  { id: 'Produk digital (ebook & aplikasi)', en: 'Digital products (ebooks & apps)' }
 ]
 
 const ContactCard = ({ className }: { className?: string }) => {
@@ -32,8 +32,8 @@ const ContactCard = ({ className }: { className?: string }) => {
           </p>
           <p className='text-muted-foreground text-base'>
             <T
-              id='Ceritakan kebutuhan Anda, mulai dari landing page toko online, desain kemasan produk, hingga materi promosi acara. Bersama-sama kita rumuskan solusi yang sesuai dengan tujuan dan anggaran Anda.'
-              en='Tell me what you need, from an online store landing page to product packaging and event promotion. Together we will shape a solution that fits your goals and budget.'
+              id='Ceritakan kebutuhan Anda, mulai dari toko marketplace yang ingin dirapikan dan dikembangkan, landing page toko, sampai kemasan dan materi promosi. Bersama-sama kita rumuskan solusi yang sesuai dengan tujuan dan anggaran Anda.'
+              en='Tell me what you need, from a marketplace store to tidy up and grow, to a store landing page, packaging, and promotional materials. Together we will shape a solution that fits your goals and budget.'
             />
           </p>
         </div>

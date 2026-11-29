@@ -20,8 +20,8 @@ const caseStudies = defineCollection({
     heroImage: z.string().optional(),
     logo: z.string().optional(),
 
-    // 'web' = website/aplikasi, 'desain' = desain, kepanitiaan, seminar
-    kategori: z.enum(['web', 'desain']).default('desain'),
+    // 'web' = kanal penjualan/web yang dibangun, 'produk' = produk yang diluncurkan, 'desain' = desain, kepanitiaan, seminar
+    kategori: z.enum(['web', 'produk', 'desain']).default('desain'),
 
     // Untuk slide karya web
     jenis: z.string().optional(),

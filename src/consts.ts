@@ -6,11 +6,11 @@ export const PROFILE = {
   name: 'Putra Rayhan Assidiqi',
   fullName: 'Putra Rayhan Assidiqi S.Pd',
   firstName: 'Putra',
-  title: 'Web Builder & Designer',
+  title: 'Digital Marketing & Web Builder',
   summary:
-    'Membangun landing page toko online dan aplikasi web yang sederhana, cepat, dan siap jualan. Berpengalaman memimpin penjualan e-commerce dengan rata-rata omzet 80 juta per bulan, mengelola acara kantor, serta mendesain kemasan produk dan banner promosi.',
+    'Lima tahun memimpin penjualan online di Al-Hijaz Herbal: mengelola toko di Shopee, Tokopedia, Lazada, dan TikTok Shop bersama tim, mendesain materi promosi, lalu membangun sendiri landing page dan aplikasi web sebagai kanal penjualan baru.',
   summaryEn:
-    'I build simple, fast, sales-ready online store landing pages and web apps. Experienced in leading e-commerce sales averaging IDR 80 million in monthly revenue, running company events, and designing product packaging and promotional banners.',
+    'Five years leading online sales at Al-Hijaz Herbal: running stores on Shopee, Tokopedia, Lazada, and TikTok Shop with a team, designing promotional materials, and building my own landing pages and web apps as new sales channels.',
   avatar: '/images/putra/avatar.webp',
 
   // Foto kecil di kartu yang muncul di atas layar saat halaman di-scroll.
@@ -29,7 +29,7 @@ export const CONTACT = {
 }
 
 export const SITE_TITLE = `${PROFILE.name} - ${PROFILE.title} Portfolio`
-export const SITE_DESCRIPTION = `Portfolio of ${PROFILE.fullName}, web builder and designer: online store landing pages, web apps, product packaging, event posters, and event committees.`
+export const SITE_DESCRIPTION = `Portfolio of ${PROFILE.fullName}, digital marketing and web builder: five years of marketplace and e-commerce leadership, promotional design, and self-built sales landing pages and web apps.`
 
 export const GITHUB_URL = 'https://github.com/putarchive11/myID-Portfolio'
 export const SITE_URL = 'https://putranyarayhan.my.id/'
@@ -40,7 +40,15 @@ export const SITE_METADATA = {
     default: SITE_TITLE
   },
   description: SITE_DESCRIPTION,
-  keywords: ['Putra Rayhan Assidiqi', 'web builder', 'designer', 'landing page', 'portfolio', 'packaging design'],
+  keywords: [
+    'Putra Rayhan Assidiqi',
+    'digital marketing',
+    'e-commerce',
+    'marketplace',
+    'web builder',
+    'landing page',
+    'portfolio'
+  ],
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
   publisher: PROFILE.name,

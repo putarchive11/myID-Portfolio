@@ -12,53 +12,56 @@ import { useLang } from '@/hooks/use-lang'
 
 const SERVICES = [
   {
-    key: 'packaging',
-    title: { id: 'Desain Kemasan Produk', en: 'Product Packaging Design' },
-    image: '/images/putra/service-packaging.webp',
-    highlight: { id: '7 produk baru ber-BPOM sudah didesain', en: '7 new BPOM-registered products designed' },
-    tags: [{ id: 'Kemasan', en: 'Packaging' }, { id: 'Label produk', en: 'Product labels' }, 'Branding'],
-    description: {
-      id: 'Saya mendesain kemasan dan label produk yang tampil premium di rak dan memuat informasi yang dibutuhkan produk, seperti pouch premium Black Garlic.',
-      en: 'I design packaging and product labels that look premium on the shelf and carry all the information a product needs, such as the premium Black Garlic pouch.'
-    }
-  },
-  {
-    key: 'poster',
-    title: { id: 'Poster Acara & Promosi', en: 'Event & Promotional Posters' },
-    image: '/images/putra/service-poster.webp',
-    highlight: {
-      id: 'Paket umrah, seminar, dan kampanye pameran buku',
-      en: 'Umrah packages, seminars, and book fair campaigns'
-    },
-    tags: [{ id: 'Poster acara', en: 'Event posters' }, 'Banner', { id: 'Sertifikat', en: 'Certificates' }],
-    description: {
-      id: 'Saya membuat poster, banner, flyer, dan sertifikat untuk acara dan promosi, seperti jadwal paket umrah, materi seminar, dan banner booth.',
-      en: 'I create posters, banners, flyers, and certificates for events and promotions, such as umrah package schedules, seminar materials, and booth banners.'
-    }
-  },
-  {
     key: 'marketing',
-    title: 'Digital Marketing & E-commerce',
+    title: { id: 'Digital Marketing & Pengelolaan Marketplace', en: 'Digital Marketing & Marketplace Management' },
     image: '/images/putra/service-marketing.webp',
-    highlight: { id: 'Rata-rata omzet 80 juta per bulan', en: 'Average revenue of IDR 80 million per month' },
-    tags: ['Marketplace', { id: 'Toko online', en: 'Online stores' }, { id: 'Purnajual', en: 'After-sales' }],
+    highlight: {
+      id: '5 tahun memimpin toko Shopee, Tokopedia, Lazada, dan TikTok Shop',
+      en: '5 years leading Shopee, Tokopedia, Lazada, and TikTok Shop stores'
+    },
+    tags: ['Marketplace', { id: 'Promo & iklan', en: 'Promos & ads' }, { id: 'Purnajual', en: 'After-sales' }],
     description: {
-      id: 'Saya mengelola dan mengembangkan toko online: listing produk, konten promosi, relasi seller, dan layanan purnajual. Pernah menjual lebih dari 1.000 produk dalam sebulan.',
-      en: 'I manage and grow online stores: product listings, promotional content, seller relations, and after-sales service. I have sold more than 1,000 products in a single month.'
+      id: 'Saya membuka, merapikan, dan mengembangkan toko marketplace: listing dan copywriting produk, harga dan promo, iklan, chat pelanggan sampai purnajual, serta koordinasi tim admin. Pernah menjual lebih dari 1.000 produk dalam sebulan.',
+      en: 'I open, tidy up, and grow marketplace stores: product listings and copywriting, pricing and promotions, ads, customer chat through after-sales, and admin team coordination. I have sold more than 1,000 products in a single month.'
     }
   },
   {
     key: 'website',
-    title: { id: 'Pembuatan Website & Kanal Pribadi', en: 'Websites & Personal Channels' },
+    title: { id: 'Landing Page & Kanal Penjualan Sendiri', en: 'Landing Pages & Own Sales Channels' },
     image: '/images/putra/service-website.webp',
     highlight: {
-      id: 'Landing page toko, portofolio, dan aplikasi web',
-      en: 'Store landing pages, portfolios, and web apps'
+      id: 'Toko COD via WhatsApp, landing page produk, website profil',
+      en: 'COD stores via WhatsApp, product landing pages, profile websites'
     },
-    tags: ['Landing page', { id: 'Website pribadi', en: 'Personal website' }, 'Domain & hosting'],
+    tags: ['Landing page', 'COD & WhatsApp', 'Domain & hosting'],
     description: {
-      id: 'Saya membuat landing page toko online, website portofolio, dan kanal pribadi yang cepat, rapi di HP, dan langsung tersambung ke WhatsApp, lengkap sampai domain dan online.',
-      en: 'I build online store landing pages, portfolio websites, and personal channels that are fast, look great on mobile, and connect straight to WhatsApp, all the way to a live domain.'
+      id: 'Saya membangun landing page toko dan produk yang cepat, rapi di HP, dan langsung tersambung ke WhatsApp admin, lengkap sampai domain dan online, supaya penjualan tidak bergantung pada marketplace saja.',
+      en: 'I build store and product landing pages that are fast, look great on mobile, and connect straight to the admin’s WhatsApp, all the way to a live domain, so sales no longer depend on marketplaces alone.'
+    }
+  },
+  {
+    key: 'poster',
+    title: { id: 'Konten & Materi Promosi', en: 'Promotional Content & Materials' },
+    image: '/images/putra/service-poster.webp',
+    highlight: {
+      id: 'Poster, banner, flyer, dan materi acara untuk toko dan pameran',
+      en: 'Posters, banners, flyers, and event materials for stores and exhibitions'
+    },
+    tags: [{ id: 'Poster promo', en: 'Promo posters' }, 'Banner', { id: 'Foto produk', en: 'Product photos' }],
+    description: {
+      id: 'Saya membuat poster promo, banner booth, flyer, dan sertifikat acara, termasuk kampanye pameran buku dan jadwal paket umrah, lalu memakainya sebagai konten di toko online.',
+      en: 'I create promo posters, booth banners, flyers, and event certificates, including book fair campaigns and umrah package schedules, then reuse them as content in the online stores.'
+    }
+  },
+  {
+    key: 'packaging',
+    title: { id: 'Desain Kemasan Produk', en: 'Product Packaging Design' },
+    image: '/images/putra/service-packaging.webp',
+    highlight: { id: 'Kemasan dan label produk herbal yang siap dipajang', en: 'Herbal product packaging and labels ready for the shelf' },
+    tags: [{ id: 'Kemasan', en: 'Packaging' }, { id: 'Label produk', en: 'Product labels' }, 'Branding'],
+    description: {
+      id: 'Saya mendesain kemasan dan label produk yang tampil premium di rak maupun di foto marketplace dan memuat informasi yang dibutuhkan produk, seperti pouch premium Black Garlic.',
+      en: 'I design packaging and product labels that look premium on the shelf and in marketplace photos while carrying all the information a product needs, such as the premium Black Garlic pouch.'
     }
   }
 ]

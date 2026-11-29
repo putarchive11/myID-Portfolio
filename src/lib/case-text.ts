@@ -14,7 +14,7 @@ export type CaseStudyMetadata = {
   image?: string
   heroImage?: string
   logo?: string
-  kategori?: 'web' | 'desain'
+  kategori?: 'web' | 'produk' | 'desain'
   jenis?: string
   showcase?: string
   galeri?: string[]

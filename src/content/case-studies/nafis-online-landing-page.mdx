@@ -1,11 +1,11 @@
 ---
 slug: 'nafis-online-landing-page'
 title: 'Nafis Online - Kanal Penjualan COD di Luar Marketplace'
-description: 'Toko herbal dan buku islami yang saya kelola di marketplace, saya buatkan kanal penjualan sendiri: landing page dengan keranjang belanja, promo otomatis, dan pesanan langsung masuk ke WhatsApp admin untuk bayar di tempat (COD), tanpa potongan biaya admin marketplace.'
+description: 'Toko herbal dan buku islami yang saya kelola di marketplace, saya buatkan kanal penjualan sendiri: katalog 436 produk, flash sale yang mulai dan berakhir sendiri, kirim instan dengan titik peta, dan pesanan langsung masuk ke WhatsApp admin untuk bayar di tempat (COD), tanpa potongan biaya admin marketplace.'
 organisation: 'Nafis Online'
 role: 'Pengelola Toko & Pembuat Landing Page'
 period: 'Nov 2026'
-tools: ['Strategi kanal penjualan', 'Promo & bundling', 'Closing via WhatsApp', 'HTML/CSS/JS', 'Domain & DNS']
+tools: ['Strategi kanal penjualan', 'Flash sale & promo otomatis', 'Meta Pixel & UTM', 'Kirim instan (Biteship)', 'HTML/CSS/JS', 'Domain & DNS']
 publishedAt: '2026-11-20'
 image: '/images/putra/work-nafis-online.webp'
 heroImage: '/images/putra/slide-nafis-online.webp'
@@ -23,7 +23,7 @@ Nafis Online menjual madu, minuman herbal, kapsul herbal, dan buku islami di mar
 
 ## Cara kerjanya
 
-Pembeli memilih produk, memasukkannya ke keranjang, lalu mengisi nama dan alamat. Pesanan lengkap dengan rincian barang dan totalnya langsung terbuka di WhatsApp admin, tinggal dikirim. Situs ini tidak memakai database, jadi ringan dan mudah dirawat.
+Pembeli memilih produk, memasukkannya ke keranjang, lalu mengisi nama dan alamat. Pesanan lengkap dengan rincian barang, promo yang didapat, dan totalnya langsung terbuka di WhatsApp admin, tinggal dikirim. Admin membalas total akhir bersama ongkir JNE, pembeli membalas **SETUJU**, paket dikirim, dan dibayar saat tiba. Situs ini tidak memakai database, jadi ringan dan mudah dirawat.
 
 <div className='my-16 grid gap-4 sm:grid-cols-2'>
   <div className='bg-card relative w-full overflow-hidden rounded-3xl p-1.5 dark:bg-white/10'>
@@ -34,10 +34,39 @@ Pembeli memilih produk, memasukkannya ke keranjang, lalu mengisi nama dan alamat
   </div>
 </div>
 
+## Katalog 436 produk dari satu tabel
+
+Seluruh katalog, 436 produk dalam 12 kategori, dibaca dari satu file CSV berisi kode barang Accurate, harga, harga coret, kategori, dan foto. Admin cukup mengubah satu tabel, atau sebuah Google Sheet yang dipublikasikan, untuk menambah produk, mengganti harga, atau menonaktifkan barang yang kosong. Kartu produk menghitung sendiri label persen diskonnya dari selisih harga coret. Kode barang Accurate ikut tercetak di pesan WhatsApp, sehingga pesanan bisa langsung saya input tanpa mencari ulang kodenya.
+
+## Promo yang jalan sendiri
+
+Tiga lapis promo diatur dari satu berkas pengaturan dan dihitung ulang di keranjang setiap kali pembeli menambah barang atau mengganti kota:
+
+- **Flash sale berjangka waktu:** harga khusus untuk produk pilihan, mulai dan berakhir sendiri sesuai tanggal waktu Indonesia, tanpa perlu diubah manual saat periodenya habis
+- **Gratis ongkir Jabodetabek** untuk belanja mulai Rp200.000, dicocokkan dari nama kota pada alamat pembeli
+- **Diskon 50% dengan batas potongan** untuk belanja besar, agar promo tetap terkendali
+
+Mematikan satu promo cukup dengan mengubah satu nilai; keranjang, formulir alamat, dan pesan WhatsApp ikut menyesuaikan sendiri.
+
+## Alamat yang tidak bikin salah kirim
+
+Pilihan provinsi, kabupaten, kecamatan, dan kelurahan diambil dari data wilayah resmi Kemendagri tahun 2025, lengkap dengan kode pos yang terisi otomatis. Pembeli tidak perlu mengetik alamat administratif, dan admin tidak perlu menebak ejaan nama kecamatan saat membuat resi.
+
+## Kirim instan dengan titik peta
+
+Untuk pembeli di sekitar Depok, saya tambahkan pilihan kirim instan lewat GoSend atau GrabExpress: pembeli menandai titik rumahnya di peta, dan situs menolak lokasi yang lebih dari 25 km dari titik jemput. Biaya ongkirnya dibayar lebih dulu lewat transfer atau QRIS, lalu driver dipesan. Perhitungan tarif otomatis dari penyedia logistik sudah dipasang sebagai fungsi server dan siap dinyalakan; untuk sekarang ongkir masih dikonfirmasi admin dulu supaya tidak ada selisih harga yang mengecewakan pembeli.
+
+## Ukuran iklan yang jujur
+
+Halaman ini saya siapkan sebagai tujuan iklan Meta, jadi pengukurannya dipasang rapi: PageView, ViewContent, AddToCart, InitiateCheckout, Contact, dan Lead saat pesanan dikirim ke WhatsApp. Nomor WhatsApp, nama depan, kota, dan kode pos di-hash di browser sebagai *advanced matching*, dan hal ini dijelaskan di halaman kebijakan privasi.
+
+Yang sengaja tidak saya lakukan: mengirim event **Purchase** dari website. Pesanan COD baru sah setelah pembeli menyetujui total dan membayar saat barang tiba, jadi mengirim Purchase di halaman web hanya akan membuat ROAS di Ads Manager terlihat bagus padahal belum ada uang masuk. Pesanan yang benar-benar dibayar diunggah belakangan sebagai *offline event*. Setiap iklan juga membawa parameter UTM, sehingga pesanan yang masuk ke WhatsApp menyertakan baris sumbernya dan biaya per pesanan bisa dihitung per iklan.
+
 ## Yang saya kerjakan
 
 - Merancang tampilan: judul serif yang elegan, warna krem dan biru tua, foto produk dengan latar seragam
-- Daftar produk diambil dari satu file CSV, sehingga admin cukup mengubah satu tabel untuk menambah atau mengganti produk
-- Pencarian, filter kategori, dan carousel produk terlaris
-- Promo yang dihitung otomatis di keranjang: gratis ongkir Jabodetabek dan diskon dengan batas maksimal
-- Tombol chat WhatsApp yang selalu terlihat, serta domain sendiri yang sudah tersambung
+- Ubin kategori, deretan produk pilihan, pencarian, filter, dan carousel produk terlaris
+- Keranjang dengan pengatur jumlah, perhitungan promo, dan rangkuman pesanan untuk WhatsApp
+- Pemilih alamat berbasis data wilayah resmi, peta titik lokasi untuk kirim instan, dan fungsi server untuk tarif ongkir
+- Pengukuran iklan Meta Pixel, pelacakan sumber pesanan lewat UTM, dan halaman kebijakan privasi
+- Tombol chat WhatsApp yang selalu terlihat, pemaksaan HTTPS, serta domain sendiri yang sudah tersambung

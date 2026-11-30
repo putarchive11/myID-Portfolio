@@ -1,12 +1,12 @@
 ---
 slug: 'nafis-online-landing-page'
 title: 'Nafis Online - A COD Sales Channel Beyond the Marketplace'
-description: 'For the herbal and Islamic book store I run on marketplaces, I built our own sales channel: a landing page with a shopping cart, automatic promotions, and orders sent straight to the admin’s WhatsApp for cash on delivery (COD), with no marketplace commission.'
+description: 'For the herbal and Islamic book store I run on marketplaces, I built our own sales channel: a 436-product catalogue, flash sales that start and end on their own, instant delivery with a map pin, and orders sent straight to the admin’s WhatsApp for cash on delivery (COD), with no marketplace commission.'
 organisation: 'Nafis Online'
 role: 'Store Manager & Landing Page Builder'
 period: 'Nov 2026'
 jenis: 'COD Sales Channel'
-tools: ['Sales channel strategy', 'Promos & bundling', 'Closing via WhatsApp', 'HTML/CSS/JS', 'Domain & DNS']
+tools: ['Sales channel strategy', 'Flash sales & automatic promos', 'Meta Pixel & UTM', 'Instant delivery (Biteship)', 'HTML/CSS/JS', 'Domain & DNS']
 ---
 
 ## The project
@@ -15,7 +15,7 @@ Nafis Online sells honey, herbal drinks, herbal capsules, and Islamic books on o
 
 ## How it works
 
-Customers choose products, add them to the cart, and fill in their name and address. The order, complete with item details and the total, opens right away in the admin's WhatsApp, ready to send. The site uses no database, so it stays light and easy to maintain.
+Customers choose products, add them to the cart, and fill in their name and address. The order, complete with item details, the promotions applied, and the total, opens right away in the admin's WhatsApp, ready to send. The admin replies with the final total including JNE shipping, the customer replies **SETUJU** (agreed), the parcel goes out, and payment happens on arrival. The site uses no database, so it stays light and easy to maintain.
 
 <div className='my-16 grid gap-4 sm:grid-cols-2'>
   <div className='bg-card relative w-full overflow-hidden rounded-3xl p-1.5 dark:bg-white/10'>
@@ -26,10 +26,39 @@ Customers choose products, add them to the cart, and fill in their name and addr
   </div>
 </div>
 
+## A 436-product catalogue from a single table
+
+The whole catalogue, 436 products across 12 categories, is read from one CSV file holding the Accurate item code, price, strike-through price, category, and photo. The admin edits a single table, or a published Google Sheet, to add products, change prices, or hide anything out of stock. Each product card works out its own discount badge from the price difference. The Accurate item code is printed in the WhatsApp message too, so I can enter the order into our accounting system without looking the code up again.
+
+## Promotions that run themselves
+
+Three layers of promotion are configured in one settings file and recalculated in the cart whenever the customer adds an item or changes city:
+
+- **Time-boxed flash sales:** special prices on selected products that start and end on their own according to Indonesian time, with nothing to switch off manually when the period closes
+- **Free shipping across Greater Jakarta** on orders from Rp200,000, matched against the city in the customer's address
+- **A 50% discount with a capped amount** on large orders, so the promotion stays under control
+
+Turning a promotion off takes one value; the cart, the address form, and the WhatsApp message all adjust themselves.
+
+## Addresses that don't cause misdeliveries
+
+Province, regency, district, and village options come from the Indonesian Ministry of Home Affairs' official 2025 region data, with postcodes filled in automatically. Customers never type administrative addresses, and the admin never has to guess how a district name is spelled when creating a shipping label.
+
+## Instant delivery with a map pin
+
+For customers near Depok I added instant delivery via GoSend or GrabExpress: the customer drops a pin on their home, and the site refuses locations more than 25 km from the pickup point. The delivery fee is paid up front by transfer or QRIS before a driver is booked. Automatic rate lookups from the logistics provider are already in place as a server function and ready to switch on; for now the fee is still confirmed by the admin first, so no customer is disappointed by a price gap.
+
+## Honest ad measurement
+
+The page is built as a destination for Meta ads, so measurement is set up properly: PageView, ViewContent, AddToCart, InitiateCheckout, Contact, and Lead when the order is sent to WhatsApp. The WhatsApp number, first name, city, and postcode are hashed in the browser as *advanced matching*, and this is explained on the privacy policy page.
+
+What I deliberately left out: sending the **Purchase** event from the website. A COD order only becomes real once the customer agrees to the total and pays on delivery, so firing Purchase on the web page would only make ROAS in Ads Manager look good while no money has arrived. Orders that are actually paid are uploaded later as *offline events*. Every ad also carries UTM parameters, so incoming WhatsApp orders include their source and cost per order can be worked out per ad.
+
 ## What I built
 
 - The visual design: elegant serif headings, cream and navy colours, and product photos on a consistent background
-- A product list loaded from a single CSV file, so the admin only needs to edit one table to add or change products
-- Search, category filters, and a best-seller carousel
-- Promotions calculated automatically in the cart: free shipping within Greater Jakarta and capped discounts
-- An always-visible WhatsApp chat button and a connected custom domain
+- Category tiles, a featured product row, search, filters, and a best-seller carousel
+- A cart with quantity steppers, promotion maths, and an order summary formatted for WhatsApp
+- An address picker driven by official region data, a map pin for instant delivery, and a server function for shipping rates
+- Meta Pixel measurement, order-source tracking via UTM, and a privacy policy page
+- An always-visible WhatsApp chat button, forced HTTPS, and a connected custom domain

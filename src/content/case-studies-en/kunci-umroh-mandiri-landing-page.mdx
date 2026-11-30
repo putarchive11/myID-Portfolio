@@ -1,12 +1,12 @@
 ---
 slug: 'kunci-umroh-mandiri-landing-page'
 title: 'Kunci Umroh Mandiri - Digital Product Sales Landing Page'
-description: 'A sales landing page for an independent umrah guide ebook: Indonesian and Makkah prayer times calculated right in the browser, an ebook preview, packages, and ordering via WhatsApp.'
+description: 'A sales landing page for an independent umrah guide ebook: Indonesian and Makkah prayer times calculated right in the browser, a flippable ebook preview, and an automated checkout that delivers the activation code moments after the payment clears.'
 organisation: 'Personal project'
 role: 'Product Owner & Web Builder'
 period: 'Nov 2026'
 jenis: 'Sales Landing Page'
-tools: ['Sales copywriting', 'Packages & pricing', 'Meta Ads', 'Astro', 'Vercel']
+tools: ['Sales copywriting', 'Automated checkout', 'Meta Ads & Pixel', 'Astro', 'Tailwind', 'Vercel']
 ---
 
 ## The project
@@ -36,4 +36,20 @@ At the top there are two clock bars. The first shows Indonesian time and the nex
 
 ## What's on the page
 
-The journey in 6 steps, the list of 13 ebook chapters, an ebook preview you can flip like a book, an app demo with 5 clickable tabs, pricing packages, an FAQ, and an always-visible WhatsApp chat button. The layout was tested on phones, including Safari on iPhone.
+The journey in 6 steps, the list of 13 ebook chapters, an ebook preview you can flip like a book, an app demo with 5 clickable tabs, pricing packages with the Local Muthawwif add-on, an FAQ, and an always-visible WhatsApp chat button. The layout was tested on phones, including Safari on iPhone.
+
+There is also a small recent-purchase notification. It only ever lists real buyers who gave permission for their name to appear, not invented ones, and a visitor can dismiss it once and for good.
+
+## From page to activation code, with no admin
+
+The buy button used to lead to a manual QRIS payment: the buyer sent proof of transfer and I issued the code myself. Now it opens a short form for name, email, and WhatsApp, sends the buyer to the payment page, and brings them back to a thank-you page that shows the app's activation code straight away. The code is emailed to them as well.
+
+What I thought about here was not only the happy path but what happens when something fails. The page first asks the server whether the automated checkout is ready; while it isn't, or if the server can't be reached, the buy button still opens the manual QRIS payment as before. No visitor ever meets a dead buy button.
+
+## The pages a payment provider expects
+
+To use a payment gateway, a site has to read as a shop that takes responsibility. I added terms and conditions, a privacy policy, and a refund policy, each written in language a buyer can actually follow rather than copied from a template.
+
+## Ad measurement
+
+This page is a Meta ads destination, so measurement is set up in pairs: from the page via the Pixel, and from the server for the same events. Visits and buyer interest are therefore still counted even when an ad blocker stops the browser script. If the Pixel ID is left blank, no tracking loads at all.

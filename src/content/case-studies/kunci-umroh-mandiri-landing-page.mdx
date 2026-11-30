@@ -1,11 +1,11 @@
 ---
 slug: 'kunci-umroh-mandiri-landing-page'
 title: 'Kunci Umroh Mandiri - Landing Page Penjualan Produk Digital'
-description: 'Landing page penjualan ebook panduan umroh mandiri: jam shalat Indonesia dan Makkah yang dihitung langsung di browser, cuplikan ebook, paket, dan pembelian lewat WhatsApp.'
+description: 'Landing page penjualan ebook panduan umroh mandiri: jam shalat Indonesia dan Makkah yang dihitung langsung di browser, cuplikan ebook yang bisa dibalik, dan checkout otomatis yang mengirim kode aktivasi sendiri sesaat setelah pembayaran sah.'
 organisation: 'Proyek pribadi'
 role: 'Pemilik Produk & Pembuat Web'
 period: 'Nov 2026'
-tools: ['Copywriting penjualan', 'Paket & harga', 'Meta Ads', 'Astro', 'Vercel']
+tools: ['Copywriting penjualan', 'Checkout otomatis', 'Meta Ads & Pixel', 'Astro', 'Tailwind', 'Vercel']
 publishedAt: '2026-11-10'
 image: '/images/putra/work-umroh-landing.webp'
 heroImage: '/images/putra/slide-umroh-landing.webp'
@@ -44,4 +44,20 @@ Di bagian atas ada dua bilah jam. Bilah pertama menunjukkan jam Indonesia dan sh
 
 ## Isi halaman
 
-Alur perjalanan dalam 6 langkah, daftar 13 bab ebook, cuplikan ebook yang bisa dibalik seperti buku, peraga aplikasi dengan 5 tab yang bisa diklik, paket harga, FAQ, dan tombol chat WhatsApp yang selalu terlihat. Tampilannya diuji di HP, termasuk Safari iPhone.
+Alur perjalanan dalam 6 langkah, daftar 13 bab ebook, cuplikan ebook yang bisa dibalik seperti buku, peraga aplikasi dengan 5 tab yang bisa diklik, paket harga beserta add-on Muthawif Lokal, FAQ, dan tombol chat WhatsApp yang selalu terlihat. Tampilannya diuji di HP, termasuk Safari iPhone.
+
+Ada juga notifikasi kecil berisi pembelian terbaru. Isinya hanya pembeli asli yang sudah mengizinkan namanya ditampilkan, bukan nama rekaan, dan pengunjung bisa menutupnya sekali untuk seterusnya.
+
+## Dari halaman ke kode aktivasi, tanpa admin
+
+Semula tombol beli mengarah ke pembayaran QRIS manual: pembeli mengirim bukti transfer, lalu kodenya saya buat sendiri. Sekarang tombol itu membuka formulir singkat berisi nama, email, dan WhatsApp, mengarahkan pembeli ke halaman pembayaran, lalu membawanya ke halaman terima kasih yang langsung menampilkan kode aktivasi aplikasi. Kodenya juga masuk ke email pembeli.
+
+Yang saya pikirkan di sini bukan hanya alur sukses, tetapi juga apa yang terjadi kalau ada yang gagal. Halaman bertanya dulu ke server apakah checkout otomatis sudah siap; selama belum siap, atau server tidak bisa dihubungi, tombol beli tetap membuka pembayaran QRIS manual seperti sebelumnya. Jadi tidak ada satu pun pengunjung yang menemui tombol beli yang mati.
+
+## Halaman yang dibutuhkan penyedia pembayaran
+
+Agar bisa memakai gerbang pembayaran, situsnya harus jelas sebagai toko yang bertanggung jawab. Saya menambahkan halaman syarat dan ketentuan, kebijakan privasi, serta kebijakan pengembalian dana, masing-masing ditulis dengan bahasa yang dimengerti pembeli, bukan salinan templat.
+
+## Pengukuran iklan
+
+Halaman ini adalah tujuan iklan Meta, jadi pengukurannya dipasang sepasang: dari halaman lewat Pixel, dan dari server untuk event yang sama. Dengan begitu kunjungan dan minat pembeli tetap terbaca meski pemblokir iklan menghalangi skrip di browser. Bila ID Pixel dikosongkan, pelacakannya tidak dimuat sama sekali.

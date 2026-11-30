@@ -1,12 +1,12 @@
 ---
 slug: 'aplikasi-kunci-umroh-sendiri'
 title: 'Kunci Umroh Sendiri App'
-description: 'A web app (PWA) guide for independent umrah with Kiswah Black and Ihram White themes: a worship guide with fully vowelled supplications and audio, checklists, a cost calculator, qibla direction, and activation codes for buyers.'
+description: 'A web app (PWA) guide for independent umrah with Kiswah Black and Ihram White themes: a worship guide with fully vowelled supplications and audio, checklists, a cost calculator, qibla direction, and an automated checkout that issues each buyer an activation code and emails it without any admin involvement.'
 organisation: 'My product'
 role: 'Web App Developer'
 period: 'Nov 2026'
 jenis: 'Web App'
-tools: ['React', 'Vite', 'PWA', 'Vercel', 'Upstash Redis', 'Dark & light mode']
+tools: ['React', 'Vite', 'PWA', 'Vercel', 'Upstash Redis', 'Midtrans', 'Resend', 'Meta CAPI']
 ---
 
 ## The app
@@ -35,4 +35,29 @@ A labelled button next to the title switches themes. The dark **Kiswah Black** t
 
 ## Activation codes
 
-So that only buyers can use the app, I built an activation code system in the format KUS-XXXX-XXXX. Codes are checked on the server (a Vercel function with an Upstash Redis database), so the list of codes never reaches the browser. Each code works on up to two devices. An admin page lets me create codes, send them to buyers via WhatsApp, reset devices when a buyer changes phones, and revoke codes when a refund is issued. Once activated, the app keeps working without a signal.
+So that only buyers can use the app, I built an activation code system in the format KUS-XXXX-XXXX. Codes are checked on the server (a Vercel function with an Upstash Redis database), so the list of codes never reaches the browser. Each code works on up to two devices. An admin page lets me create codes, send them to buyers via WhatsApp, reset devices when a buyer changes phones, and revoke codes when a refund is issued. Once activated, the app keeps working without a signal; when a connection is available it quietly re-checks, so a revoked code locks the app straight away.
+
+## Automated checkout: selling while I sleep
+
+At first I handled every order by hand: the buyer transferred the money, sent proof over WhatsApp, and I issued each code myself. Now the flow runs on its own. The buyer pays on a Midtrans page and, as soon as the payment is verified, the server issues an activation code, shows it on the thank-you page, and emails it to the buyer. No more midnight buyers waiting for an admin to wake up.
+
+The part I guarded most carefully is the security, because this is where money and codes meet:
+
+- Payment notifications from Midtrans are not trusted at face value: the signature is verified, the status is queried back from Midtrans directly, and the amount is matched against the product price
+- The thank-you page can only reveal a code to someone holding that order's own token, and it doubles as a safety net if the notification from Midtrans arrives late
+- Refunds and chargebacks automatically revoke the activation code, so no app stays active without payment
+- With sandbox keys the checkout is closed to the public: payments are fake but the codes are real, and only I can try it through a keyed link
+
+Each piece can be removed on its own. Without payment keys the landing page falls back to manual QRIS; without the email service the code still appears on screen. Sales never stop just because one service isn't ready yet.
+
+## Server-side ad measurement
+
+Purchases are reported to Meta from the server rather than the browser, so sales are still counted even when the buyer uses an ad blocker. Pre-purchase events, such as viewing the product and starting checkout, are sent in pairs from the page and from the server. If the Meta token is left blank, nothing is sent at all.
+
+## Greeting buyers by name
+
+The app greets each buyer by their first name, taken from the full name on the order. Indonesian names are rarely tidy, so the extraction skips the titles and honorifics that usually sit in front of a name, such as Bpk., Hj., or Ust., then fixes the capitalisation. "BPK. AHMAD FAUZI" is simply greeted as "Ahmad".
+
+## Tested before buyers touch it
+
+The checkout flow has 29 automated tests running against mock payment, email, and database services, plus separate tests for the first-name extraction. There is also a simulation server for running the entire flow on my own machine at no cost and without touching real buyer data.

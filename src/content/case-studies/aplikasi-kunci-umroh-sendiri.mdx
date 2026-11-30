@@ -5,7 +5,7 @@ description: 'Aplikasi web (PWA) panduan umroh mandiri bertema Kiswah Hitam dan 
 organisation: 'Produk saya'
 role: 'Pembuat Aplikasi Web'
 period: 'Nov 2026'
-tools: ['React', 'Vite', 'PWA', 'Vercel', 'Upstash Redis', 'Mode gelap & terang']
+tools: ['React', 'Vite', 'PWA', 'Vercel', 'Upstash Redis', 'Midtrans', 'Resend', 'Meta CAPI']
 publishedAt: '2026-11-09'
 image: '/images/putra/work-umroh-app-v2.webp'
 heroImage: '/images/putra/slide-umroh-app-v2.webp'
@@ -43,4 +43,29 @@ Ada tombol berlabel di samping judul untuk berganti tema. Mode gelap **Kiswah Hi
 
 ## Kode aktivasi
 
-Supaya hanya pembeli yang bisa memakai aplikasi, saya membuat sistem kode aktivasi berformat KUS-XXXX-XXXX. Kode diperiksa di server (fungsi Vercel dengan database Upstash Redis), jadi daftar kode tidak pernah sampai ke browser. Satu kode berlaku untuk maksimal dua perangkat. Ada halaman admin untuk membuat kode, mengirimkannya ke pembeli lewat WhatsApp, mereset perangkat saat pembeli ganti HP, dan mencabut kode bila ada pengembalian dana. Setelah aktif, aplikasi tetap bisa dibuka tanpa sinyal.
+Supaya hanya pembeli yang bisa memakai aplikasi, saya membuat sistem kode aktivasi berformat KUS-XXXX-XXXX. Kode diperiksa di server (fungsi Vercel dengan database Upstash Redis), jadi daftar kode tidak pernah sampai ke browser. Satu kode berlaku untuk maksimal dua perangkat. Ada halaman admin untuk membuat kode, mengirimkannya ke pembeli lewat WhatsApp, mereset perangkat saat pembeli ganti HP, dan mencabut kode bila ada pengembalian dana. Setelah aktif, aplikasi tetap bisa dibuka tanpa sinyal; saat ada sinyal, kode dicek ulang diam-diam sehingga kode yang dicabut langsung mengunci aplikasi.
+
+## Checkout otomatis: jualan jalan saat saya tidur
+
+Mulanya setiap pesanan saya layani manual: pembeli transfer, kirim bukti lewat WhatsApp, lalu saya buat kodenya satu per satu. Sekarang alurnya berjalan sendiri. Pembeli membayar di halaman Midtrans, dan begitu pembayarannya sah, server membuat kode aktivasi, menampilkannya di halaman terima kasih, lalu mengirimkannya ke email pembeli. Tidak ada lagi pembeli tengah malam yang harus menunggu admin bangun.
+
+Bagian yang paling saya jaga justru keamanannya, karena di sinilah uang dan kode bertemu:
+
+- Pemberitahuan pembayaran dari Midtrans tidak langsung dipercaya: tanda tangannya diperiksa, statusnya ditanyakan ulang langsung ke Midtrans, dan nominalnya dicocokkan dengan harga produk
+- Halaman terima kasih hanya bisa melihat kode bila membawa token pesanannya sendiri, dan ia juga berfungsi sebagai jaring pengaman kalau pemberitahuan dari Midtrans terlambat datang
+- Pengembalian dana atau sengketa kartu otomatis mencabut kode aktivasinya, jadi tidak ada aplikasi aktif tanpa pembayaran
+- Dengan kunci sandbox, checkout tertutup untuk umum: pembayarannya pura-pura tetapi kodenya asli, dan hanya saya yang bisa mengujinya lewat tautan berkunci
+
+Setiap bagian bisa dilepas sendiri-sendiri. Tanpa kunci pembayaran, landing page otomatis kembali ke QRIS manual; tanpa layanan email, kode tetap tampil di layar. Jadi penjualan tidak pernah berhenti hanya karena satu layanan belum siap.
+
+## Pengukuran iklan dari sisi server
+
+Pembelian dilaporkan ke Meta dari server, bukan dari browser, sehingga penjualan tetap terbaca meski pembeli memakai pemblokir iklan. Event sebelum pembelian, seperti melihat produk dan mulai checkout, dikirim berpasangan dari halaman dan dari server. Bila token Meta tidak diisi, tidak ada satu pun data yang dikirim.
+
+## Sapaan dengan nama panggilan
+
+Aplikasi menyapa pembeli dengan nama depannya, diambil dari nama lengkap pada pesanan. Nama Indonesia jarang rapi, jadi pengambilannya mengabaikan gelar dan sapaan yang biasa menempel di depan nama, seperti Bpk., Hj., atau Ust., lalu merapikan huruf besar-kecilnya. "BPK. AHMAD FAUZI" cukup disapa "Ahmad".
+
+## Diuji sebelum dipakai pembeli
+
+Alur checkout punya 29 uji otomatis dengan layanan pembayaran, email, dan database tiruan, ditambah uji tersendiri untuk pengambilan nama panggilan. Ada juga server simulasi untuk mencoba seluruh alur di komputer sendiri tanpa biaya dan tanpa menyentuh data pembeli sungguhan.

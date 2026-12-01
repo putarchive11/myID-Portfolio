@@ -19,8 +19,8 @@ export const SERVICES = [
     price: 'Rp1.500.000',
     meta: { id: 'Gratis domain · revisi maks. 1 bulan', en: 'Free domain · revisions for up to 1 month' },
     images: [
-      '/images/putra/work-umroh-landing.webp',
-      '/images/putra/work-nafis-online.webp',
+      '/images/putra/work-umroh-landing-v2.webp',
+      '/images/putra/work-nafis-online-v2.webp',
       '/images/putra/work-hanifah-edu.webp'
     ],
     description: {

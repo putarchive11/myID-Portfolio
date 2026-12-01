@@ -1,16 +1,16 @@
 ---
 slug: 'put-office-kantor-virtual'
 title: 'Put Office - Kantor Virtual dengan Agen AI untuk Kerja Toko Online'
-description: 'Kantor 2D tempat agen AI bekerja sebagai karakter yang bisa didatangi. Saya berjalan ke meja Analis Marketplace untuk membedah file export Seller Centre, atau ke meja Sutradara Video Ads untuk menyusun hook, script, dan shot list iklan. Kunci API aman di server, ada kode akses, dan biaya per tugas dipantau langsung.'
+description: 'Kantor isometrik (tampak 3D) tempat agen AI bekerja sebagai karakter yang bisa didatangi. Saya berjalan ke meja Analis Marketplace untuk membedah file export Seller Centre, atau ke meja Sutradara Video Ads untuk menyusun hook, script, dan shot list iklan. Kunci API aman di server, ada kode akses, dan biaya per tugas dipantau langsung.'
 organisation: 'Al Hijaz'
 role: 'Perancang & Pembuat Aplikasi'
 period: 'Nov 2026'
 tools: ['Phaser 3', 'Vite', 'Fungsi serverless Vercel', 'Gemini & Claude API', 'Prompt agen', 'Node test runner']
 publishedAt: '2026-11-30'
-image: '/images/putra/work-put-office.webp'
-heroImage: '/images/putra/slide-put-office.webp'
+image: '/images/putra/work-put-office-v2.webp'
+heroImage: '/images/putra/slide-put-office-v2.webp'
 kategori: 'web'
-showcase: '/images/putra/show-put-office.webp'
+showcase: '/images/putra/show-put-office-v2.webp'
 jenis: 'Alat Kerja Berbasis AI'
 liveUrl: 'https://kantor-virtual-six.vercel.app'
 github: 'https://github.com/putarchive11/Kantor-Virtual'
@@ -19,14 +19,14 @@ logo: 'PO'
 
 ## Proyeknya
 
-Pekerjaan saya sehari-hari berputar di beberapa hal yang berulang: memantau akun toko di Shopee, Tokopedia, Lazada, dan TikTok Shop, membuat konten video iklan, dan menyiapkan konten untuk layanan umrah mandiri. Put Office saya buat supaya setiap pekerjaan itu punya "orang" sendiri. Kantornya berupa ruangan 2D tampak atas; saya berjalan ke meja seorang agen, menekan **E**, lalu memberinya tugas. Jawabannya mengalir langsung di panel samping, sementara di kantor agen itu terlihat *mengerjakan…* lalu *✅ selesai!*, jadi saya bisa pindah ke agen lain sambil menunggu. Situsnya tayang di [kantor-virtual-six.vercel.app](https://kantor-virtual-six.vercel.app).
+Pekerjaan saya sehari-hari berputar di beberapa hal yang berulang: memantau akun toko di Shopee, Tokopedia, Lazada, dan TikTok Shop, membuat konten video iklan, dan menyiapkan konten untuk layanan umrah mandiri. Put Office saya buat supaya setiap pekerjaan itu punya "orang" sendiri. Kantornya berupa ruangan isometrik tampak 3D dengan papan nama PUT OFFICE; saya berjalan ke meja seorang agen, menekan **E**, lalu memberinya tugas. Jawabannya mengalir langsung di panel samping, sementara di kantor agen itu terlihat *mengerjakan…* lalu *✅ selesai!*, jadi saya bisa pindah ke agen lain sambil menunggu. Situsnya tayang di [kantor-virtual-six.vercel.app](https://kantor-virtual-six.vercel.app).
 
 <div className='my-16 grid gap-4 sm:grid-cols-2'>
   <div className='bg-card relative w-full overflow-hidden rounded-3xl p-1.5 dark:bg-white/10'>
-    <img src='/images/putra/work-put-office-kantor.webp' alt='Ruang kantor Put Office dengan meja agen AI dan papan nama' className='h-full w-full rounded-3xl object-cover' />
+    <img src='/images/putra/work-put-office-kantor-v2.webp' alt='Ruang kantor Put Office dengan meja agen AI dan papan nama' className='h-full w-full rounded-3xl object-cover' />
   </div>
   <div className='bg-card relative w-full overflow-hidden rounded-3xl p-1.5 dark:bg-white/10'>
-    <img src='/images/putra/work-put-office-hp.webp' alt='Put Office di layar HP dengan panel jawaban agen' className='w-full rounded-3xl' />
+    <img src='/images/putra/work-put-office-hp-v2.webp' alt='Put Office di layar HP dengan panel jawaban agen' className='w-full rounded-3xl' />
   </div>
 </div>
 
@@ -35,7 +35,7 @@ Pekerjaan saya sehari-hari berputar di beberapa hal yang berulang: memantau akun
 - **Analis Marketplace** membaca file export Seller Centre (Excel atau CSV) lalu membedahnya dengan kerangka e-course Mahir Digital: funnel, optimasi toko, promo, ROAS impas, GMV Max, dan CPAS.
 - **Sutradara Video Ads** memandu dari kartu kesiapan, angle, brief empat pilar, script berwarna lengkap dengan lima hook, shot list, sampai evaluasi iklan, memakai kerangka Video Ads 101 dan rambu syariat dalam beriklan.
 
-Dua meja lain, Kreator Konten Umrah dan CS Closing Chat, sudah disiapkan di ruangan dengan label "segera hadir". Menambah agen cukup mendaftarkannya di satu berkas dan menulis prompt-nya dengan id yang sama.
+Tiga meja lain, Web Designer, Kreator Konten Umrah, dan CS Closing Chat, sudah disiapkan di ruangan dengan label "segera hadir". Meja Web Designer disiapkan untuk agen perancang web berikutnya. Menambah agen cukup mendaftarkannya di satu berkas dan menulis prompt-nya dengan id yang sama.
 
 ## Angka dihitung kode, bukan ditebak AI
 
@@ -53,12 +53,12 @@ Satu hal yang saya tulis terang di dokumentasinya: tier gratis Gemini dapat mema
 
 ## Seluruh grafisnya digambar dengan kode
 
-Lantai, meja, tanaman, karakter, dan lampu status semuanya pixel-art yang dibuat lewat kode, tanpa satu pun berkas gambar. Karakter bisa digerakkan dengan `W A S D`, panah, klik lantai (jalurnya dicari dengan algoritma A\*), atau ketuk di HP. Ada 14 uji otomatis untuk bagian yang paling penting: pembaca angka, ringkasan tabel, dan perhitungan biaya.
+Lantai, dinding, meja, tanaman, karakter, papan nama, dan lampu status semuanya digambar lewat kode dalam proyeksi isometrik, tanpa satu pun berkas gambar. Posisi dan tabrakan tetap dihitung di denah datar, lalu diterjemahkan ke layar, sehingga urutan benda depan-belakang selalu benar. Karakter bisa digerakkan dengan `W A S D`, panah, klik lantai (jalurnya dicari dengan algoritma A\*), atau ketuk di HP. Ada 26 uji otomatis untuk bagian yang paling penting: pembaca angka, ringkasan tabel, perhitungan biaya, proyeksi isometrik, dan denah kantor.
 
 ## Yang saya kerjakan
 
 - Merancang konsep kantor virtual dan peran tiap agen sesuai pekerjaan toko saya
-- Membangun ruangan, karakter, pencarian jalur, dan panel tugas dengan Phaser 3 dan Vite
+- Membangun ruangan isometrik, karakter, pencarian jalur, dan panel tugas dengan Phaser 3 dan Vite
 - Menulis prompt agen dari kerangka analisis marketplace dan Video Ads 101
 - Fungsi serverless dengan validasi, kode akses, pemilihan penyedia AI, dan penghitung biaya
 - Pembaca Excel/CSV di browser dengan ringkasan numerik
